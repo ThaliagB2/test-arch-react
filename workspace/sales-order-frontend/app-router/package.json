@@ -1,0 +1,14 @@
+{
+    "name": "sales-order-frontend-app-router",
+    "version": "1.0.0",
+    "private": true,
+    "engines": {
+        "node": ">=20"
+    },
+    "dependencies": {
+        "@sap/approuter": "^20.6.0"
+    },
+    "scripts": {
+        "start": "node node_modules/@sap/approuter/approuter.js"
+    }
+}

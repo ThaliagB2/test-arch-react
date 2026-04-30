@@ -1,0 +1,25 @@
+{
+    "name": "sales-order-frontend",
+    "version": "1.0.0",
+    "description": "Sales Order Management Frontend",
+    "private": true,
+    "workspaces": [
+        "sales-order-app"
+    ],
+    "engines": {
+        "node": "^20 || ^22"
+    },
+    "scripts": {
+        "bd": "npm-run-all clean build deploy",
+        "clean": "rimraf html5deployer/resources mta_archives",
+        "build": "mbt build --mtar sales-order-frontend.mtar",
+        "deploy": "cf deploy mta_archives/sales-order-frontend.mtar --retries 0",
+        "undeploy": "cf undeploy sales-order-frontend --delete-services --delete-service-keys --delete-service-brokers",
+        "clean:cache": "yarn cache clean"
+    },
+    "devDependencies": {
+        "mbt": "^1.2.34",
+        "npm-run-all": "^4.1.5",
+        "rimraf": "^6.0.1"
+    }
+}

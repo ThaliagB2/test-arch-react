@@ -1,0 +1,41 @@
+{
+    "name": "sales-order-app",
+    "version": "1.0.0",
+    "description": "Sales Order Management App",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc -b && vite build",
+        "lint": "eslint ./src",
+        "preview": "vite preview",
+        "test:e2e": "playwright test"
+    },
+    "dependencies": {
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.0",
+        "@mui/icons-material": "^7.3.5",
+        "@mui/material": "^7.3.2",
+        "@sweet-monads/either": "^3.3.1",
+        "dayjs": "^1.11.19",
+        "i18next": "^25.3.5",
+        "i18next-browser-languagedetector": "^8.2.0",
+        "react": "^19.1.0",
+        "react-dom": "^19.1.0",
+        "react-i18next": "^15.6.1",
+        "react-router-dom": "^7.9.5",
+        "zod": "^4.1.13",
+        "zustand": "^5.0.8"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.57.0",
+        "@types/react": "^19.1.8",
+        "@types/react-dom": "^19.1.6",
+        "@vitejs/plugin-react": "^4.7.0",
+        "eslint": "^9.30.1",
+        "prettier": "^3.6.2",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.47.0",
+        "vite": "^7.0.4"
+    }
+}

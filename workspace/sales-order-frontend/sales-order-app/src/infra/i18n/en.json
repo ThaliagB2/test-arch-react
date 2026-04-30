@@ -1,0 +1,53 @@
+{
+    "common": {
+        "loading": "Loading...",
+        "error": "An error occurred",
+        "retry": "Retry",
+        "save": "Save",
+        "cancel": "Cancel",
+        "confirm": "Confirm",
+        "close": "Close",
+        "actions": "Actions"
+    },
+    "menu": {
+        "salesOrders": "Sales Orders",
+        "settings": "Settings"
+    },
+    "salesOrders": {
+        "title": "Sales Orders",
+        "columns": {
+            "id": "ID",
+            "customer": "Customer",
+            "totalAmount": "Total Amount",
+            "status": "Status",
+            "createdAt": "Created At"
+        },
+        "status": {
+            "PENDING": "Pending",
+            "COMPLETED": "Completed",
+            "REJECTED": "Rejected"
+        },
+        "actions": {
+            "clone": "Clone Order",
+            "viewDetail": "View Details"
+        },
+        "detail": {
+            "title": "Order Details",
+            "items": "Order Items",
+            "columns": {
+                "product": "Product",
+                "quantity": "Quantity",
+                "price": "Price",
+                "subtotal": "Subtotal"
+            }
+        }
+    },
+    "errors": {
+        "400": "Bad request",
+        "401": "Unauthorized",
+        "403": "Forbidden",
+        "404": "Not found",
+        "500": "Internal server error",
+        "network": "Failed to connect to server"
+    }
+}

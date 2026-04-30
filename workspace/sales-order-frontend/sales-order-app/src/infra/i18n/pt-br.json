@@ -1,0 +1,53 @@
+{
+    "common": {
+        "loading": "Carregando...",
+        "error": "Ocorreu um erro",
+        "retry": "Tentar novamente",
+        "save": "Salvar",
+        "cancel": "Cancelar",
+        "confirm": "Confirmar",
+        "close": "Fechar",
+        "actions": "Ações"
+    },
+    "menu": {
+        "salesOrders": "Pedidos de Venda",
+        "settings": "Configurações"
+    },
+    "salesOrders": {
+        "title": "Pedidos de Venda",
+        "columns": {
+            "id": "ID",
+            "customer": "Cliente",
+            "totalAmount": "Valor Total",
+            "status": "Status",
+            "createdAt": "Criado em"
+        },
+        "status": {
+            "PENDING": "Pendente",
+            "COMPLETED": "Concluído",
+            "REJECTED": "Rejeitado"
+        },
+        "actions": {
+            "clone": "Clonar Pedido",
+            "viewDetail": "Ver Detalhes"
+        },
+        "detail": {
+            "title": "Detalhes do Pedido",
+            "items": "Itens do Pedido",
+            "columns": {
+                "product": "Produto",
+                "quantity": "Quantidade",
+                "price": "Preço",
+                "subtotal": "Subtotal"
+            }
+        }
+    },
+    "errors": {
+        "400": "Requisição inválida",
+        "401": "Não autenticado",
+        "403": "Acesso não autorizado",
+        "404": "Recurso não encontrado",
+        "500": "Erro interno do servidor",
+        "network": "Erro ao conectar com o servidor"
+    }
+}

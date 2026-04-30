@@ -1,0 +1,89 @@
+_schema-version: 3.3.0
+ID: sales-order-frontend
+version: 1.0.0
+description: Sales Order Management Frontend
+
+parameters:
+  enable-parallel-deployment: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - yarn
+
+modules:
+  - name: sales-order-frontend-app
+    type: html5
+    path: sales-order-app
+    build-parameters:
+      builder: custom
+      commands:
+        - yarn build
+      supported-platforms: []
+      build-result: dist
+
+  - name: sales-order-frontend-deployer
+    type: com.sap.application.content
+    path: html5deployer
+    requires:
+      - name: sales-order-frontend-html5-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - dist/
+          name: sales-order-frontend-app
+          target-path: resources
+
+  - name: sales-order-frontend-app-router
+    type: approuter.nodejs
+    path: app-router
+    parameters:
+      disk-quota: 256M
+      memory: 256M
+    build-parameters:
+      builder: custom
+      commands:
+        - yarn
+      ignore:
+        - node_modules
+    requires:
+      - name: sales-order-frontend-uaa
+      - name: sales-order-frontend-html5-repo-runtime
+      - name: srv-api
+        group: destinations
+        properties:
+          name: SALES_ORDER_BACKEND
+          url: "~{srv-url}"
+          forwardAuthToken: true
+
+resources:
+  - name: sales-order-frontend-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: sales-order-frontend-uaa
+        tenant-mode: dedicated
+
+  - name: sales-order-frontend-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+  - name: sales-order-frontend-html5-repo-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+
+  - name: srv-api
+    type: org.cloudfoundry.existing-service
+    parameters:
+      service-name: sales-order-backend-service
